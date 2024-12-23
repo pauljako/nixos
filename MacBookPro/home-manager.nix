@@ -12,30 +12,31 @@ in
     home.stateVersion = "24.05";
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
 
-    home.packages = [
-    	pkgs.zoxide
-	pkgs.thefuck
-	pkgs.element-desktop
-	pkgs.j4-dmenu-desktop
-	pkgs.gh
-	pkgs.spotify
-	pkgs.nemo
-	pkgs.localsend
-	pkgs.playerctl
-	pkgs.discord
-	pkgs.imv
-	pkgs.libinput-gestures
-	pkgs.brightnessctl
-	pkgs.pamixer
-	pkgs.pavucontrol
-	pkgs.jetbrains.pycharm-community-bin
-	pkgs.jetbrains.idea-community-bin
-	pkgs.via
-	pkgs.vscode
-	pkgs.fzf
-	pkgs.distrobox
-	pkgs.python312Packages.pyyaml
-	pkgs.zed-editor
+    home.packages = with pkgs; [
+    	zoxide
+	thefuck
+	element-desktop
+	j4-dmenu-desktop
+	gh
+	spotify
+	nemo
+	localsend
+	playerctl
+	discord
+	imv
+	libinput-gestures
+	brightnessctl
+	pamixer
+	pavucontrol
+	jetbrains.pycharm-community-bin
+	jetbrains.idea-community-bin
+	via
+	vscode
+	fzf
+	distrobox
+	python312Packages.pyyaml
+	zed-editor
+	nixd
 	#pkgs.python311Packages.tkinter
     ];
 
