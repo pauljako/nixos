@@ -13,59 +13,59 @@ in
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
 
     home.packages = with pkgs; [
-    	zoxide
-	thefuck
-	element-desktop
-	j4-dmenu-desktop
-	gh
-	spotify
-	nemo
-	localsend
-	playerctl
-	discord
-	imv
-	libinput-gestures
-	brightnessctl
-	pamixer
-	pavucontrol
-	jetbrains.pycharm-community-bin
-	jetbrains.idea-community-bin
-	via
-	vscode
-	fzf
-	distrobox
-	python312Packages.pyyaml
-	zed-editor
-	nixd
-	#pkgs.python311Packages.tkinter
+      zoxide
+      thefuck
+      element-desktop
+      j4-dmenu-desktop
+      gh
+      spotify
+      nemo
+      localsend
+      playerctl
+      discord
+      imv
+      libinput-gestures
+      brightnessctl
+      pamixer
+      pavucontrol
+      jetbrains.pycharm-community-bin
+      jetbrains.idea-community-bin
+      via
+      vscode
+      fzf
+      distrobox
+      python312Packages.pyyaml
+      zed-editor
+      nixd
+      #pkgs.python311Packages.tkinter
     ];
 
     home.pointerCursor = {
-    		package = pkgs.bibata-cursors;
-    		name = "Bibata-Modern-Classic";
-    		gtk.enable = true;
-		size = 24;
+      package = pkgs.bibata-cursors;
+    	name = "Bibata-Modern-Classic";
+  		gtk.enable = true;
+      size = 24;
   	};
     programs.zsh = {
     	enable = true;
-	initExtra = "source /home/pauljako/.config/dotfiles/main; export PATH=/home/pauljako/.local/bin:$PATH";
-	profileExtra = "[ \"$(tty)\" = \"/dev/tty1\" ] && exec sway";
+      initExtra = "source /home/pauljako/.config/dotfiles/main; export PATH=/home/pauljako/.local/bin:$PATH";
+      profileExtra = "[ \"$(tty)\" = \"/dev/tty1\" ] && exec sway";
     };
 
     home.shellAliases = {
-	rebuild = "doas nixos-rebuild switch --impure --upgrade --flake ~/NixOS && doas nix-store --gc";
+      rebuild = "doas nixos-rebuild switch --impure --upgrade --flake ~/NixOS && doas nix-store --gc";
     };
 
     gtk.enable = true;
 
     gtk.theme = {
     	package = pkgs.mint-themes;
-	name = "Mint-Y-Blue";
+      name = "Mint-Y-Blue";
     };
 
     gtk.iconTheme = {
     	package = pkgs.mint-y-icons;
-	name = "Mint-Y-Blue";
+      name = "Mint-Y-Blue";
     };
 
     gtk.gtk3.extraConfig = {

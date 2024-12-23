@@ -112,7 +112,7 @@
   };
   # Enable Flatpak
   services.flatpak.enable = true;
-  
+
   # Enable ZSH
   programs.zsh.enable = true;
 
@@ -133,7 +133,7 @@
   	#jack.enable = true;
   };
   services.tailscale.enable = true;
-  
+
   services.k3s = {
     enable = false;
     serverAddr = "https://100.64.0.47:6443";
