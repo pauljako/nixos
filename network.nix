@@ -25,7 +25,7 @@
 		8472
 	];
   	# Or disable the firewall altogether.
-  	networking.firewall.enable = false;
+  	networking.firewall.enable = true;
 
 	networking.hosts = {
 		"100.64.0.47" = [ "pauljako.me" "homeassistant.pauljako.me" "immich.pauljako.me" "git.pauljako.me" "blog.pauljako.me" ];
