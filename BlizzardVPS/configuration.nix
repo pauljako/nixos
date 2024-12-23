@@ -10,10 +10,6 @@
       ./hardware-configuration.nix
     ];
 
-  # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)
-  boot.loader.grub.enable = false;
-  # Enables the generation of /boot/extlinux/extlinux.conf
-  boot.loader.generic-extlinux-compatible.enable = true;
 
   networking.hostName = "BlizzardVPS"; # Define your hostname.
   # Pick only one of the below networking options.
@@ -68,16 +64,16 @@
      ];
    };
 
+  security.sudo.wheelNeedsPassword = false;
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
      neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
      wget
-     libraspberrypi
      htop
      git
      curl
-     raspberrypi-eeprom
      nfs-utils
      kubeseal
      fluxcd
@@ -105,10 +101,6 @@
   # Or disable the firewall altogether.
   networking.firewall.enable = false;
 
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
-  system.copySystemConfiguration = true;
 
   virtualisation.docker.enable = true;
 
