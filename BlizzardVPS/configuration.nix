@@ -95,6 +95,7 @@
   # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
+    ports = [ 2020 ];
     settings = {
       PasswordAuthentication = false;
     };
