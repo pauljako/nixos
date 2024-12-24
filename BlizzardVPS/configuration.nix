@@ -111,7 +111,7 @@
   virtualisation.docker.enable = true;
 
   services.k3s = {
-    enable = true;
+    enable = false;
     serverAddr = "https://100.64.0.45:6443";
     token = "jctl6pjvQA34A3N4xrbiKKLomXrLysB";
     role = "agent";
@@ -123,10 +123,6 @@
   };
 
   services.tailscale.enable = true;
-
-  # Enable Bluetooth
-  hardware.bluetooth.enable = true; # enables support for Bluetooth
-  hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
 
   # Enable Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
