@@ -162,6 +162,9 @@
   # Enable polkit
   security.polkit.enable = true;
 
+  # Enable usbmuxd
+  services.usbmuxd.enable = true;
+
   # Docker
   virtualisation.docker.enable = true;
 
