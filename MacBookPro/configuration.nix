@@ -165,9 +165,6 @@
   # Docker
   virtualisation.docker.enable = true;
 
-  # Enable usbmuxd
-  services.usbmuxd.enable = true;
-
   # Enable Flake Support
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
