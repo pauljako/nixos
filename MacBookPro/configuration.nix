@@ -6,8 +6,8 @@
 
 {
   imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+    [
+      ./hardware-configuration.nix # Include the results of the hardware scan.
       ./home-manager.nix
       ./gtk.nix
       ./network.nix
@@ -17,8 +17,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.plymouth.enable = true;
-
-
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
@@ -96,19 +94,12 @@
 
   # List services that you want to enable:
 
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "24.05"; # Did you read the comment?
   # Gnome Keyring
   services.gnome.gnome-keyring.enable = true;
   # Sway
   programs.sway = {
-	enable = true;
-	wrapperFeatures.gtk = true;
+    enable = true;
+    wrapperFeatures.gtk = true;
   };
   # Enable Flatpak
   services.flatpak.enable = true;
@@ -128,7 +119,7 @@
   	alsa.enable = true;
   	alsa.support32Bit = true;
   	pulse.enable = true;
-	wireplumber.enable = true;
+    wireplumber.enable = true;
   	# If you want to use JACK applications, uncomment this
   	#jack.enable = true;
   };
@@ -168,7 +159,31 @@
   # Docker
   virtualisation.docker.enable = true;
 
+  # Display Manager
+  programs.regreet = {
+    enable = true;
+    theme = {
+    	package = pkgs.mint-themes;
+      name = "Mint-Y-Blue";
+    };
+    iconTheme = {
+    	package = pkgs.mint-y-icons;
+      name = "Mint-Y-Blue";
+    };
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+    	name = "Bibata-Modern-Classic";
+    };
+  };
+
   # Enable Flake Support
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # This value determines the NixOS release from which the default
+  # settings for stateful data, like file locations and database versions
+  # on your system were taken. It‘s perfectly fine and recommended to leave
+  # this value at the release version of the first install of this system.
+  # Before changing this value read the documentation for this option
+  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+  system.stateVersion = "24.05"; # Did you read the comment?
 }

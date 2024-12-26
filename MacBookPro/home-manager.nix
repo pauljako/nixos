@@ -49,7 +49,7 @@ in
     programs.zsh = {
     	enable = true;
       initExtra = "source /home/pauljako/.config/dotfiles/main; export PATH=/home/pauljako/.local/bin:$PATH";
-      profileExtra = "[ \"$(tty)\" = \"/dev/tty1\" ] && exec sway";
+      #profileExtra = "[ \"$(tty)\" = \"/dev/tty1\" ] && exec sway";
     };
 
     home.shellAliases = {
