@@ -82,6 +82,7 @@
     pkg-config
     rustup
     nodejs_22
+    altserver-linux
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
