@@ -177,6 +177,9 @@
     };
   };
 
+  # Enable Bluetooth
+  hardware.bluetooth.enable = true;
+
   # Enable Flake Support
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
