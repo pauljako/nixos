@@ -124,7 +124,6 @@
   	# If you want to use JACK applications, uncomment this
   	#jack.enable = true;
   };
-  services.tailscale.enable = true;
 
   services.k3s = {
     enable = false;
