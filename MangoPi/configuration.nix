@@ -77,6 +77,9 @@
   users.users.server = {
      isNormalUser = true;
      extraGroups = [ "wheel" "docker" "networkmanager" ]; # Enable ‘sudo’ for the user.
+     openssh.authorizedKeys.keys = [
+         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHacyTmwmmYAM27grhWfGV+gv9QjtD/1I7ItI6CxXGwL pauljako@MacBookPro"
+     ];
    };
 
   # List packages installed in system profile. To search, run:

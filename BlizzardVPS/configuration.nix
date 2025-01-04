@@ -8,20 +8,11 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./virtualisation.nix
     ];
-
-
-  networking.hostName = "BlizzardVPS"; # Define your hostname.
-  # Pick only one of the below networking options.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Select internationalisation properties.
   # i18n.defaultLocale = "en_US.UTF-8";
@@ -89,40 +80,6 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  services.openssh = {
-    enable = true;
-    ports = [ 2020 ];
-    settings = {
-      PasswordAuthentication = false;
-    };
-  };
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  networking.firewall.enable = false;
-
-
-  virtualisation.docker.enable = true;
-
-  services.k3s = {
-    enable = false;
-    serverAddr = "https://100.64.0.45:6443";
-    token = "jctl6pjvQA34A3N4xrbiKKLomXrLysB";
-    role = "agent";
-     	extraFlags = toString [
-    	# "--debug" # Optionally add additional args to k3s
-  	#"--disable=traefik"
-  ];
-    #clusterInit = true;
-  };
-
-  services.tailscale.enable = true;
 
   # Enable Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
