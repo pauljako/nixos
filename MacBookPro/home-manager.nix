@@ -72,11 +72,31 @@ in
     	gtk-application-prefer-dark-theme=1;
     };
 
+    gtk.font = {
+    	package = (pkgs.nerdfonts.override { fonts = ["JetBrainsMono"]; });
+	name = "JetBrainsMonoNerdFont";
+    };
+
     qt.enable = true;
 
     qt.style.name = "kvantum";
 
-    programs.foot.enable = true;
+    programs.alacritty = {
+      enable = true;
+      settings = {
+        font = {
+          normal = {
+            family = "JetBrainsMonoNerdFont";
+          };
+        };
+      };
+    };
+
+    services.mako = {
+	enable = true;
+	defaultTimeout = 5000;
+	font = "JetBrainsMonoNerdFont";
+    };
 
     services.gnome-keyring.enable = true;
   };
