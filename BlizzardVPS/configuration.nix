@@ -82,6 +82,9 @@
   #   enableSSHSupport = true;
   # };
 
+  # Enable Chron
+  services.cron.enable = true;
+
   # Enable Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
