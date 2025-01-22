@@ -14,12 +14,12 @@
   boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/49696435-bdcf-44e8-ad38-963112c82c73";
+    { device = "/dev/disk/by-uuid/5a416b3e-3ceb-461b-8350-78370be7f1f2";
       fsType = "ext4";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/62B8-B11C";
+    { device = "/dev/disk/by-uuid/4775-AAF6";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };

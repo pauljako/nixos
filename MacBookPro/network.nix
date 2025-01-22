@@ -8,7 +8,7 @@
 
   	# Enable networking
   	networking.networkmanager.enable = true;
-	
+
 	# Enable the OpenSSH deamon
 	services.openssh.enable = true;
 
@@ -34,4 +34,7 @@
 	# Steam Ports
 	programs.steam.localNetworkGameTransfers.openFirewall = true;
 	programs.steam.remotePlay.openFirewall = true;
+
+	# Enable Tailscale
+	services.tailscale.enable = true;
 }
