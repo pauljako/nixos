@@ -108,6 +108,19 @@
     enable = true;
     wrapperFeatures.gtk = true;
   };
+
+  # Universal Wayland Session Manager
+  programs.uwsm = {
+    enable = true;
+    waylandCompositors = {
+      sway = {
+        prettyName = "Sway";
+        comment = "Sway compositor managed by UWSM";
+        binPath = "${pkgs.sway}/bin/sway";
+      };
+    };
+  };
+
   # Enable Flatpak
   services.flatpak.enable = true;
 
@@ -179,6 +192,10 @@
     cursorTheme = {
       package = pkgs.bibata-cursors;
     	name = "Bibata-Modern-Classic";
+    };
+    font = {
+     	package = (pkgs.nerdfonts.override { fonts = ["JetBrainsMono"]; });
+      name = "JetBrainsMonoNerdFont";
     };
   };
 
