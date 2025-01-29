@@ -14,8 +14,14 @@
     ];
 
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader = {
+    grub = {
+      enable = true;
+      device = "nodev";
+      theme = /grub-theme;
+    };
+    efi.canTouchEfiVariables = true;
+  };
   boot.plymouth.enable = true;
 
   # Set your time zone.
