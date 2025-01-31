@@ -130,6 +130,9 @@
   # Enable Steam
   programs.steam.enable = false;
 
+  # Enable Cron
+  services.cron.enable = true;
+
   # rtkit is optional but recommended
   security.rtkit.enable = true;
 
