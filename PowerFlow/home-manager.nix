@@ -18,11 +18,9 @@ in
       element-desktop
       j4-dmenu-desktop
       gh
-      spotify
       nemo
       localsend
       playerctl
-      discord
       imv
       libinput-gestures
       brightnessctl
@@ -30,7 +28,6 @@ in
       pavucontrol
       jetbrains.pycharm-community-bin
       jetbrains.idea-community-bin
-      via
       vscode
       fzf
       distrobox
