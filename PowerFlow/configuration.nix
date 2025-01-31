@@ -52,6 +52,12 @@
   # Configure console keymap
   console.keyMap = "de";
 
+  # Enable CUPS to print documents.
+  services.printing = {
+    enable = true;
+    drivers = [ pkgs.brlaser ];
+  };
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.pauljako = {
     isNormalUser = true;
@@ -89,7 +95,8 @@
     pkg-config
     rustup
     nodejs_22
-    altserver-linux
+    screen
+    temurin-bin
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -131,6 +138,9 @@
   # Enable Steam
   programs.steam.enable = false;
 
+  # Enable Cron
+  services.cron.enable
+
   # rtkit is optional but recommended
   security.rtkit.enable = true;
 
@@ -164,7 +174,6 @@
 	];
   };
 
-  services.udev.packages = [ pkgs.via ];
 
   # Enable virt-manager
   virtualisation.libvirtd.enable = true;
