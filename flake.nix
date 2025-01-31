@@ -19,6 +19,12 @@
           ./MangoPi/configuration.nix
         ];
       };
+      PowerFlow = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        modules = [
+          ./PowerFlow/configuration.nix
+        ];
+      };
       BlizzardVPS = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
