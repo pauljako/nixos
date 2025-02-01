@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 let
-  home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/release-24.11.tar.gz";
+  home-manager = builtins.fetchGit("https://github.com/nix-community/home-manager.git");
 in
 {
   imports = [
@@ -33,7 +33,9 @@ in
       distrobox
       python312Packages.pyyaml
       zed-editor
-      nixd
+      nil
+      qmk
+      prismlauncher
       #pkgs.python311Packages.tkinter
     ];
 
@@ -70,9 +72,10 @@ in
     };
 
     gtk.font = {
-    	package = (pkgs.nerdfonts.override { fonts = ["JetBrainsMono"]; });
-	name = "JetBrainsMonoNerdFont";
+      name = "JetBrainsMonoNerdFont";
     };
+
+    fonts.fontconfig.enable = true;
 
     qt.enable = true;
 
