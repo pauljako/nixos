@@ -1,18 +1,20 @@
 # Edit this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
-
-{ config, pkgs, ... }:
-
 {
-  imports =
-    [
-      ./hardware-configuration.nix # Include the results of the hardware scan.
-      ./home-manager.nix
-      ./apple-silicon-support
-      ./gtk.nix
-      ./network.nix
-    ];
+  config,
+  pkgs,
+  ...
+}: let
+  apple-silicon-support = builtins.fetchGit "https://github.com/tpwrules/nixos-apple-silicon.git";
+in {
+  imports = [
+    (import "${apple-silicon-support}/apple-silicon-support")
+    ./hardware-configuration.nix # Include the results of the hardware scan.
+    ./home-manager.nix
+    ./gtk.nix
+    ./network.nix
+  ];
 
   # Bootloader.
   boot.loader = {
@@ -57,14 +59,14 @@
   # Enable CUPS to print documents.
   services.printing = {
     enable = true;
-    drivers = [ pkgs.brlaser ];
+    drivers = [pkgs.brlaser];
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.pauljako = {
     isNormalUser = true;
     description = "Paul Fey";
-    extraGroups = [ "networkmanager" "wheel" "input" "libvirtd" "docker" ];
+    extraGroups = ["networkmanager" "wheel" "input" "libvirtd" "docker"];
     packages = with pkgs; [];
     shell = pkgs.zsh;
   };
@@ -148,13 +150,13 @@
 
   # Sound
   services.pipewire = {
-  	enable = true;
-  	alsa.enable = true;
-  	alsa.support32Bit = true;
-  	pulse.enable = true;
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
     wireplumber.enable = true;
-  	# If you want to use JACK applications, uncomment this
-  	#jack.enable = true;
+    # If you want to use JACK applications, uncomment this
+    #jack.enable = true;
   };
 
   services.k3s = {
@@ -170,12 +172,15 @@
   # Doas is the new sh*t
   security.sudo.enable = false;
   security.doas = {
-	enable = true;
-	extraRules = [
-		{ groups = ["wheel"]; persist = true; keepEnv = true; }
-	];
+    enable = true;
+    extraRules = [
+      {
+        groups = ["wheel"];
+        persist = true;
+        keepEnv = true;
+      }
+    ];
   };
-
 
   # Enable virt-manager
   virtualisation.libvirtd.enable = true;
@@ -194,19 +199,19 @@
   programs.regreet = {
     enable = true;
     theme = {
-    	package = pkgs.mint-themes;
+      package = pkgs.mint-themes;
       name = "Mint-Y-Blue";
     };
     iconTheme = {
-    	package = pkgs.mint-y-icons;
+      package = pkgs.mint-y-icons;
       name = "Mint-Y-Blue";
     };
     cursorTheme = {
       package = pkgs.bibata-cursors;
-    	name = "Bibata-Modern-Classic";
+      name = "Bibata-Modern-Classic";
     };
     font = {
-     	package = pkgs.nerd-fonts.jetbrains-mono;
+      package = pkgs.nerd-fonts.jetbrains-mono;
       name = "JetBrainsMonoNerdFont";
     };
   };
@@ -215,7 +220,7 @@
   hardware.bluetooth.enable = true;
 
   # Enable Flake Support
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
