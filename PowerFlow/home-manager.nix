@@ -44,7 +44,7 @@ in {
       alejandra
       qmk
       prismlauncher
-      #pkgs.python311Packages.tkinter
+      (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
     ];
 
     home.pointerCursor = {

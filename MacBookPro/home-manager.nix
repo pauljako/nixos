@@ -1,16 +1,22 @@
-{ config, pkgs, ... }:
-let
-  home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/release-24.11.tar.gz";
-in
 {
+  config,
+  pkgs,
+  ...
+}: let
+  home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/release-24.11.tar.gz";
+in {
   imports = [
     (import "${home-manager}/nixos")
   ];
 
   home-manager.users.pauljako = {
-    /* The home.stateVersion option does not have a default and must be set */
+    /*
+    The home.stateVersion option does not have a default and must be set
+    */
     home.stateVersion = "24.05";
-    /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
+    /*
+    Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ];
+    */
 
     home.packages = with pkgs; [
       zoxide
@@ -37,17 +43,17 @@ in
       python312Packages.pyyaml
       zed-editor
       nixd
-      #pkgs.python311Packages.tkinter
+      (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
     ];
 
     home.pointerCursor = {
       package = pkgs.bibata-cursors;
-    	name = "Bibata-Modern-Classic";
-  		gtk.enable = true;
+      name = "Bibata-Modern-Classic";
+      gtk.enable = true;
       size = 24;
-  	};
+    };
     programs.zsh = {
-    	enable = true;
+      enable = true;
       initExtra = "source /home/pauljako/.config/dotfiles/main; export PATH=/home/pauljako/.local/bin:$PATH";
       #profileExtra = "[ \"$(tty)\" = \"/dev/tty1\" ] && exec sway";
     };
@@ -59,22 +65,22 @@ in
     gtk.enable = true;
 
     gtk.theme = {
-    	package = pkgs.mint-themes;
+      package = pkgs.mint-themes;
       name = "Mint-Y-Blue";
     };
 
     gtk.iconTheme = {
-    	package = pkgs.mint-y-icons;
+      package = pkgs.mint-y-icons;
       name = "Mint-Y-Blue";
     };
 
     gtk.gtk3.extraConfig = {
-    	gtk-application-prefer-dark-theme=1;
+      gtk-application-prefer-dark-theme = 1;
     };
 
     gtk.font = {
-    	package = (pkgs.nerdfonts.override { fonts = ["JetBrainsMono"]; });
-	name = "JetBrainsMonoNerdFont";
+      package = pkgs.nerdfonts.override {fonts = ["JetBrainsMono"];};
+      name = "JetBrainsMonoNerdFont";
     };
 
     qt.enable = true;
@@ -93,9 +99,9 @@ in
     };
 
     services.mako = {
-	enable = true;
-	defaultTimeout = 5000;
-	font = "JetBrainsMonoNerdFont";
+      enable = true;
+      defaultTimeout = 5000;
+      font = "JetBrainsMonoNerdFont";
     };
 
     services.gnome-keyring.enable = true;
