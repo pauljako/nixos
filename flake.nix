@@ -6,14 +6,19 @@
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, ... }@inputs: {
+  outputs = {
+    self,
+    nixpkgs,
+    nixpkgs-unstable,
+    ...
+  } @ inputs: {
     nixosConfigurations = {
-    	MacBookPro = nixpkgs.lib.nixosSystem {
+      MacBookPro = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-      	modules = [
+        modules = [
           ./MacBookPro/configuration.nix
         ];
-    	};
+      };
       MangoPi = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         modules = [
@@ -23,7 +28,7 @@
       PowerFlow = nixpkgs-unstable.lib.nixosSystem {
         system = "aarch64-linux";
         modules = [
-          ./PowerFlow/configuration.nix
+          ./PowerFlow
         ];
       };
       BlizzardVPS = nixpkgs.lib.nixosSystem {

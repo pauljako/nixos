@@ -1,0 +1,35 @@
+{pkgs, ...}: {
+  imports = [
+    # Enable the login manager (regreet)
+    ./regreet.nix
+    # GTK Settings
+    ./gtk.nix
+  ];
+
+  environment.systemPackages = with pkgs; [
+    firefox
+    grim
+    wl-clipboard
+    mako
+  ];
+
+  fonts.fontDir.enable = true;
+
+  # Sway
+  programs.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+  };
+
+  # Universal Wayland Session Manager
+  programs.uwsm = {
+    enable = true;
+    waylandCompositors = {
+      sway = {
+        prettyName = "Sway";
+        comment = "Sway compositor managed by UWSM";
+        binPath = "${pkgs.sway}/bin/sway";
+      };
+    };
+  };
+}

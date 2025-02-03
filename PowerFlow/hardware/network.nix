@@ -1,4 +1,4 @@
-{
+{lib, ...}: {
   networking.hostName = "PowerFlow"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -27,14 +27,18 @@
   # Or disable the firewall altogether.
   networking.firewall.enable = false;
 
-  networking.hosts = {
-    "100.64.0.47" = ["pauljako.me" "homeassistant.pauljako.me" "immich.pauljako.me" "git.pauljako.me" "blog.pauljako.me"];
-  };
-
   # Steam Ports
   programs.steam.localNetworkGameTransfers.openFirewall = true;
   programs.steam.remotePlay.openFirewall = true;
 
   # Enable Tailscale
   services.tailscale.enable = true;
+
+  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
+  # (the default) this is the recommended approach. When using systemd-networkd it's
+  # still possible to use this option, but it's recommended to use it in conjunction
+  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
+  networking.useDHCP = lib.mkDefault true;
+  # networking.interfaces.end0.useDHCP = lib.mkDefault true;
+  # networking.interfaces.wlan0.useDHCP = lib.mkDefault true;
 }
