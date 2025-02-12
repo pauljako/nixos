@@ -1,0 +1,13 @@
+{pkgs, ...}: {
+  home.packages = with pkgs; [
+    jetbrains.pycharm-community-bin
+    jetbrains.idea-community-bin
+    vscode
+    zed-editor
+    nil
+    nixd
+    alejandra
+    qmk
+    clang-tools
+  ];
+}

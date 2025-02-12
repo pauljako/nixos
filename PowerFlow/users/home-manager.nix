@@ -5,5 +5,5 @@ in {
     (import "${home-manager}/nixos")
   ];
 
-  home-manager.users.pauljako = import ./pauljako.nix;
+  home-manager.users.pauljako = import ./pauljako;
 }
