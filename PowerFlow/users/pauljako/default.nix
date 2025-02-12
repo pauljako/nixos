@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   imports = [
-    ./develpment.nix
+    ./development.nix
     ./shell.nix
     ./theming.nix
   ];
