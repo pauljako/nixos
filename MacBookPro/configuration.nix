@@ -205,6 +205,11 @@
   # Enable Bluetooth
   hardware.bluetooth.enable = true;
 
+  # Enable CUPS to print documents.
+  services.printing = {
+    enable = true;
+    drivers = [pkgs.brlaser];
+
   # Enable Flake Support
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
