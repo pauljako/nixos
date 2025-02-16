@@ -3,6 +3,7 @@
     ./development.nix
     ./shell.nix
     ./theming.nix
+    ./browser.nix
   ];
   /*
   The home.stateVersion option does not have a default and must be set
@@ -26,6 +27,7 @@
     python312Packages.pyyaml
     prismlauncher
     openscad
+    firefox
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
   ];
 

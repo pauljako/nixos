@@ -4,12 +4,22 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-24.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home-manager-unstable = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs = {
     self,
     nixpkgs,
     nixpkgs-unstable,
+    home-manager,
+    home-manager-unstable,
     ...
   } @ inputs: {
     nixosConfigurations = {
@@ -18,24 +28,32 @@
         modules = [
           ./MacBookPro/configuration.nix
         ];
+        specialArgs = {inherit inputs;};
       };
       MangoPi = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         modules = [
           ./MangoPi/configuration.nix
         ];
+        specialArgs = {inherit inputs;};
       };
       PowerFlow = nixpkgs-unstable.lib.nixosSystem {
         system = "aarch64-linux";
         modules = [
           ./PowerFlow
+          home-manager-unstable.nixosModules.home-manager
+          {
+            imports = [./PowerFlow/users/home-manager.nix];
+          }
         ];
+        specialArgs = {inherit inputs;};
       };
       BlizzardVPS = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           ./BlizzardVPS/configuration.nix
         ];
+        specialArgs = {inherit inputs;};
       };
     };
   };

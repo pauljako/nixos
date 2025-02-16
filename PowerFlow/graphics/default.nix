@@ -7,7 +7,6 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    firefox
     grim
     wl-clipboard
     mako
