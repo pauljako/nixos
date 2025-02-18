@@ -1,0 +1,41 @@
+{pkgs, ...}: {
+  # Gnome Keyring
+  services.gnome.gnome-keyring.enable = true;
+
+  # Enable Flatpak
+  services.flatpak.enable = true;
+
+  # Enable ZSH
+  programs.zsh.enable = true;
+
+  # Enable Steam
+  programs.steam.enable = false;
+
+  # Enable Cron
+  services.cron.enable = true;
+
+  # Sound
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    wireplumber.enable = true;
+    # If you want to use JACK applications, uncomment this
+    #jack.enable = true;
+  };
+
+  services.udev.packages = [pkgs.via];
+
+  # Enable polkit
+  security.polkit.enable = true;
+
+  # Enable usbmuxd
+  services.usbmuxd.enable = true;
+
+  # Enable CUPS to print documents.
+  services.printing = {
+    enable = true;
+    drivers = [pkgs.brlaser];
+  };
+}

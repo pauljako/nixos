@@ -26,7 +26,10 @@
       MacBookPro = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          ./MacBookPro/configuration.nix
+          ./MacBookPro
+          home-manager-unstable.nixosModules.home-manager {
+            imports = [./MacBookPro/users/home-manager.nix];
+          }
         ];
         specialArgs = {inherit inputs;};
       };
