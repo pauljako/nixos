@@ -27,7 +27,8 @@
         system = "x86_64-linux";
         modules = [
           ./MacBookPro
-          home-manager-unstable.nixosModules.home-manager {
+          home-manager.nixosModules.home-manager
+          {
             imports = [./MacBookPro/users/home-manager.nix];
           }
         ];
