@@ -23,12 +23,31 @@
     wireplumber.enable = true;
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
+    configPackages = [
+      (pkgs.writeTextDir "share/pipewire/pipewire.conf.d/99-pulseaudio-native-tcp.conf" ''
+        context.modules = [
+          {
+            name = libpipewire-module-zeroconf-discover
+            args = {}
+          }
+          {
+            name = libpipewire-module-pulse-tunnel
+            args = {
+              tunnel.mode = sink
+            }
+          }
+        ]
+      '')
+    ];
   };
 
   services.udev.packages = [pkgs.via];
 
   # Enable polkit
   security.polkit.enable = true;
+
+  # Enable Avahi
+  services.avahi.enable = true;
 
   # Enable usbmuxd
   services.usbmuxd.enable = true;
