@@ -7,5 +7,6 @@
     nixd
     nil
     alejandra
+    clang-tools
   ];
 }

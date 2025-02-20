@@ -27,13 +27,12 @@
     brightnessctl
     pamixer
     pavucontrol
-
     via
-
     distrobox
     python312Packages.pyyaml
     (builtins.getFlake "github:youwen5/zen-browser-flake").packages.${pkgs.system}.zen-browser
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
+    openscad
   ];
 
   services.gnome-keyring.enable = true;
