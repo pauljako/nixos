@@ -43,9 +43,6 @@
 
   services.udev.packages = [pkgs.via];
 
-  # Enable polkit
-  security.polkit.enable = true;
-
   # Enable Avahi
   services.avahi.enable = true;
 
@@ -56,5 +53,19 @@
   services.printing = {
     enable = true;
     drivers = [pkgs.brlaser];
+  };
+
+  # User-Mounting
+  services.udisks2.enable = true;
+
+  systemd.user.services.udiskie = {
+    enable = true;
+    after = ["network.target"];
+    wantedBy = ["default.target"];
+    description = "Start udiskie";
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.udiskie}/bin/udiskie";
+    };
   };
 }
