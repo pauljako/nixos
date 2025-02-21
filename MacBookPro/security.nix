@@ -4,6 +4,7 @@
 
   # Enable polkit
   security.polkit.enable = true;
+  security.soteria.enable = true;
 
   # Doas is the new sh*t
   security.sudo.enable = false;
