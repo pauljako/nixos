@@ -3,6 +3,7 @@
     zoxide
     thefuck
     fzf
+    zellij
   ];
 
   programs.zsh = {
