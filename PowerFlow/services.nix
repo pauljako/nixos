@@ -16,4 +16,18 @@
 
   # Enable usbmuxd
   services.usbmuxd.enable = true;
+
+  # User-Mounting
+  services.udisks2.enable = true;
+
+  systemd.user.services.udiskie = {
+    enable = true;
+    after = ["network.target"];
+    wantedBy = ["default.target"];
+    description = "Start udiskie";
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.udiskie}/bin/udiskie";
+    };
+  };
 }
