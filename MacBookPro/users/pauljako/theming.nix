@@ -39,6 +39,9 @@
           family = "JetBrainsMonoNerdFont";
         };
       };
+      window = {
+        opacity = 0.9;
+      };
     };
   };
 
