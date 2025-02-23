@@ -31,4 +31,8 @@
       };
     };
   };
+
+  nixpkgs.overlays = [
+    (import ./virglrenderer-overlay.nix)
+  ];
 }
