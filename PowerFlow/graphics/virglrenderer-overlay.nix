@@ -1,8 +1,4 @@
-{
-  final,
-  prev,
-  ...
-}: {
+final: prev: {
   virglrenderer = prev.virglrenderer.overrideAttrs (old: {
     src = final.fetchurl {
       url = "https://gitlab.freedesktop.org/asahi/virglrenderer/-/archive/asahi-20241205.2/virglrenderer-asahi-20241205.2.tar.bz2";
