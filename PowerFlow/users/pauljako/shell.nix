@@ -13,6 +13,6 @@
   };
 
   home.shellAliases = {
-    rebuild = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && doas ~/NixOS/result/bin/switch-to-configuration switch && unlink ~/NixOS/result";
+    rebuild = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && doas result/bin/switch-to-configuration switch && unlink result";
   };
 }
