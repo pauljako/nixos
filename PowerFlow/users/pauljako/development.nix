@@ -9,5 +9,7 @@
     alejandra
     qmk
     clang-tools
+    pylint
+    go
   ];
 }

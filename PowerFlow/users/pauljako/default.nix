@@ -28,6 +28,8 @@
     prismlauncher
     openscad
     firefox
+    unzip
+    autotiling
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
   ];
 
