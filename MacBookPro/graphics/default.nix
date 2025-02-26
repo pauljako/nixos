@@ -1,8 +1,8 @@
 {pkgs, ...}: {
-
   imports = [
     ./regreet.nix
     ./gtk.nix
+    ./qtile.nix
   ];
 
   environment.systemPackages = with pkgs; [
