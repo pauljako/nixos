@@ -33,6 +33,8 @@
     (builtins.getFlake "github:youwen5/zen-browser-flake").packages.${pkgs.system}.zen-browser
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
     openscad
+    yazi
+    dust
   ];
 
   services.gnome-keyring.enable = true;

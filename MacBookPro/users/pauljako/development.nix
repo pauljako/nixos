@@ -8,5 +8,7 @@
     nil
     alejandra
     clang-tools
+    go
+    pylint
   ];
 }
