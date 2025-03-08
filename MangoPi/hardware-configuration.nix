@@ -8,6 +8,7 @@
 }: {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
+    <nixos-hardware/raspberry-pi/4>
   ];
 
   boot.initrd.availableKernelModules = ["xhci_pci"];
