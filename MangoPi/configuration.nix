@@ -1,14 +1,16 @@
 # Edit this configuration file to define what should be installed on
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-{ config, lib, pkgs, ... }:
-
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)
   boot.loader.grub.enable = false;
@@ -18,9 +20,9 @@
   networking.hostName = "MangoPi"; # Define your hostname.
   # Pick only one of the below networking options.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
+  networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
   #networking.networkmanager.dhcp = "dhcpcd";
-  #networking.networkmanager.dns = "none";
+  networking.networkmanager.dns = "none";
   #services.create_ap = {
   #enable = false;
   #  settings = {
@@ -52,9 +54,6 @@
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
 
-
-
-
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
@@ -75,30 +74,30 @@
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.server = {
-     isNormalUser = true;
-     extraGroups = [ "wheel" "docker" "networkmanager" ]; # Enable ‘sudo’ for the user.
-     openssh.authorizedKeys.keys = [
-         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHacyTmwmmYAM27grhWfGV+gv9QjtD/1I7ItI6CxXGwL pauljako@MacBookPro"
-     ];
-   };
+    isNormalUser = true;
+    extraGroups = ["wheel" "docker" "networkmanager"]; # Enable ‘sudo’ for the user.
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHacyTmwmmYAM27grhWfGV+gv9QjtD/1I7ItI6CxXGwL pauljako@MacBookPro"
+    ];
+  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
-     libraspberrypi
-     htop
-     git
-     curl
-     raspberrypi-eeprom
-     nfs-utils
-     kubeseal
-     fluxcd
-     kubernetes-helm
-     screen
-     python313Full
-   ];
+    neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+    libraspberrypi
+    htop
+    git
+    curl
+    raspberrypi-eeprom
+    nfs-utils
+    kubeseal
+    fluxcd
+    kubernetes-helm
+    screen
+    python313Full
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -129,10 +128,10 @@
     serverAddr = "https://100.64.0.45:6443";
     token = "jctl6pjvQA34A3N4xrbiKKLomXrLysB";
     role = "agent";
-     	extraFlags = toString [
-    	# "--debug" # Optionally add additional args to k3s
-  	#"--disable=traefik"
-  ];
+    extraFlags = toString [
+      # "--debug" # Optionally add additional args to k3s
+      #"--disable=traefik"
+    ];
     #clusterInit = true;
   };
 
@@ -143,7 +142,7 @@
   hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
 
   # Enable Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
@@ -163,5 +162,4 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "24.11"; # Did you read the comment?
-
 }
