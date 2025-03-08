@@ -20,6 +20,15 @@
     wrapperFeatures.gtk = true;
   };
 
+  services.xserver.windowManager.qtile = {
+    enable = true;
+    extraPackages = python3Packages:
+      with python3Packages; [
+        qtile-extras
+        qtile-bonsai
+      ];
+  };
+
   # Universal Wayland Session Manager
   programs.uwsm = {
     enable = true;
