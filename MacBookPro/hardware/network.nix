@@ -12,7 +12,9 @@
   networking.networkmanager.enable = true;
 
   # Enable the OpenSSH deamon
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+  };
 
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [
@@ -31,9 +33,6 @@
   # Or disable the firewall altogether.
   networking.firewall.enable = true;
 
-  networking.hosts = {
-    "100.64.0.47" = ["pauljako.me" "homeassistant.pauljako.me" "immich.pauljako.me" "git.pauljako.me" "blog.pauljako.me"];
-  };
   # Steam Ports
   programs.steam.localNetworkGameTransfers.openFirewall = true;
   programs.steam.remotePlay.openFirewall = true;
