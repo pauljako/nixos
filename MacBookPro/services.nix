@@ -9,7 +9,7 @@
   programs.zsh.enable = true;
 
   # Enable Steam
-  programs.steam.enable = false;
+  programs.steam.enable = true;
 
   # Enable Cron
   services.cron.enable = true;
