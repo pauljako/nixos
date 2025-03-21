@@ -3,7 +3,6 @@
     ./regreet.nix
     ./gtk.nix
     ./qtile.nix
-    ./gnome.nix
   ];
 
   environment.systemPackages = with pkgs; [
