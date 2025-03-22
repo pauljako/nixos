@@ -10,6 +10,8 @@
     grim
     wl-clipboard
     mako
+    tofi
+    yambar
   ];
 
   fonts.fontDir.enable = true;
@@ -18,6 +20,7 @@
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
+    package = pkgs.swayfx;
   };
 
   services.xserver.windowManager.qtile = {
@@ -34,9 +37,9 @@
     enable = true;
     waylandCompositors = {
       sway = {
-        prettyName = "Sway";
-        comment = "Sway compositor managed by UWSM";
-        binPath = "${pkgs.sway}/bin/sway";
+        prettyName = "SwayFX";
+        comment = "SwayFX compositor managed by UWSM";
+        binPath = "${pkgs.swayfx}/bin/sway";
       };
     };
   };
