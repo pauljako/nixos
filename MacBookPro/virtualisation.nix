@@ -7,10 +7,11 @@
   ];
 
   services.k3s = {
-    enable = false;
-    serverAddr = "https://100.64.0.47:6443";
+    enable = true;
+    serverAddr = "https://100.64.0.96:6443";
     token = "jctl6pjvQA34A3N4xrbiKKLomXrLysB";
     role = "agent";
+    package = pkgs.unstable.k3s;
     #extraFlags = toString [
     #	"--disable=traefik"
     #];

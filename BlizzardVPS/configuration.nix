@@ -1,16 +1,19 @@
 # Edit this configuration file to define what should be installed on
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
-{ config, lib, pkgs, ... }:
-
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./virtualisation.nix
-      ./network.nix
-    ];
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./virtualisation.nix
+    ./network.nix
+  ];
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
@@ -25,9 +28,6 @@
 
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
-
-
-
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
@@ -49,30 +49,30 @@
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.vps = {
-     isNormalUser = true;
-     extraGroups = [ "wheel" "docker" "networkmanager" ]; # Enable ‘sudo’ for the user.
-     openssh.authorizedKeys.keys = [
-         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHacyTmwmmYAM27grhWfGV+gv9QjtD/1I7ItI6CxXGwL pauljako@MacBookPro"
-     ];
-   };
+    isNormalUser = true;
+    extraGroups = ["wheel" "docker" "networkmanager"]; # Enable ‘sudo’ for the user.
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHacyTmwmmYAM27grhWfGV+gv9QjtD/1I7ItI6CxXGwL pauljako@MacBookPro"
+    ];
+  };
 
   security.sudo.wheelNeedsPassword = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
-     htop
-     git
-     curl
-     nfs-utils
-     kubeseal
-     fluxcd
-     kubernetes-helm
-     screen
-     python313Full
-   ];
+    neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+    htop
+    git
+    curl
+    nfs-utils
+    kubeseal
+    fluxcd
+    kubernetes-helm
+    screen
+    python313Full
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -88,7 +88,15 @@
   services.netdata.enable = true;
 
   # Enable Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = ["nix-command" "flakes"];
+
+  nixpkgs.overlays = [
+    (final: prev: {
+      unstable = import inputs.nixpkgs-unstable {
+        system = prev.system;
+      };
+    })
+  ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
@@ -108,5 +116,4 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "24.11"; # Did you read the comment?
-
 }
