@@ -11,8 +11,7 @@
     role = "server";
     extraFlags = toString [
       # "--debug" # Optionally add additional args to k3s
-      #"--disable=traefik"
+      "--disable=traefik"
     ];
-    #clusterInit = true;
   };
 }
