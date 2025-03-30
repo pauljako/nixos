@@ -1,5 +1,5 @@
 let
-  apple-silicon-support = builtins.fetchGit "https://github.com/tpwrules/nixos-apple-silicon.git";
+  apple-silicon-support = builtins.fetchTarball "https://github.com/tpwrules/nixos-apple-silicon/archive/refs/tags/release-2025-02-03.tar.gz";
 in
   {pkgs, ...}: {
     imports = [
