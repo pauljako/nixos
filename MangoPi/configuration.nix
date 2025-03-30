@@ -5,6 +5,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }: {
   imports = [
@@ -140,6 +141,24 @@
   # Enable Bluetooth
   hardware.bluetooth.enable = true; # enables support for Bluetooth
   hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
+
+  nixpkgs.overlays = [
+    (final: prev: {
+      unstable = import inputs.nixpkgs-unstable {
+        system = prev.system;
+      };
+    })
+    (final: prev: {
+      stable = import inputs.nixpkgs {
+        system = prev.system;
+      };
+    })
+    (final: prev: {
+      unstable-fixed = import inputs.nixpkgs-unstable-fixed {
+        system = prev.system;
+      };
+    })
+  ];
 
   # Enable Flakes
   nix.settings.experimental-features = ["nix-command" "flakes"];

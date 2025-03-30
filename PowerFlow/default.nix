@@ -1,7 +1,11 @@
 let
   apple-silicon-support = builtins.fetchTarball "https://github.com/tpwrules/nixos-apple-silicon/archive/refs/tags/release-2025-02-03.tar.gz";
 in
-  {pkgs, ...}: {
+  {
+    inputs,
+    pkgs,
+    ...
+  }: {
     imports = [
       (import "${apple-silicon-support}/apple-silicon-support")
       ./hardware
@@ -41,6 +45,24 @@ in
 
     # Enable Flake Support
     nix.settings.experimental-features = ["nix-command" "flakes"];
+
+    nixpkgs.overlays = [
+      (final: prev: {
+        unstable = import inputs.nixpkgs-unstable {
+          system = prev.system;
+        };
+      })
+      (final: prev: {
+        stable = import inputs.nixpkgs {
+          system = prev.system;
+        };
+      })
+      (final: prev: {
+        unstable-fixed = import inputs.nixpkgs-unstable-fixed {
+          system = prev.system;
+        };
+      })
+    ];
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

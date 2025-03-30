@@ -96,6 +96,16 @@
         system = prev.system;
       };
     })
+    (final: prev: {
+      stable = import inputs.nixpkgs {
+        system = prev.system;
+      };
+    })
+    (final: prev: {
+      unstable-fixed = import inputs.nixpkgs-unstable-fixed {
+        system = prev.system;
+      };
+    })
   ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
