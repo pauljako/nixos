@@ -29,5 +29,6 @@
       Type = "simple";
       ExecStart = "${pkgs.udiskie}/bin/udiskie";
     };
+    unitConfig.ConditionGroup = "users";
   };
 }
