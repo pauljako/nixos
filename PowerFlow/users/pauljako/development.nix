@@ -11,5 +11,6 @@
     clang-tools
     pylint
     go
+    luajitPackages.luarocks
   ];
 }
