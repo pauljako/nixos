@@ -3,6 +3,7 @@
     ./shell.nix
     ./theming.nix
     ./development.nix
+    ./gaming.nix
   ];
   /*
   The home.stateVersion option does not have a default and must be set
@@ -36,6 +37,11 @@
     yazi
     dust
   ];
+
+  services.kdeconnect = {
+    indicator = true;
+    enable = true;
+  };
 
   services.gnome-keyring.enable = true;
 }
