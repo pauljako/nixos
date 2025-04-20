@@ -4,6 +4,8 @@
     ./regreet.nix
     # GTK Settings
     ./gtk.nix
+    # The Sunshine Streaming Server
+    ./streaming.nix
   ];
 
   environment.systemPackages = with pkgs; [
