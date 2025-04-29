@@ -69,4 +69,10 @@
     };
     unitConfig.ConditionGroup = "users";
   };
+
+  # Shiny new Mouse
+  hardware.logitech.wireless = {
+    enable = true;
+    enableGraphical = true;
+  };
 }
