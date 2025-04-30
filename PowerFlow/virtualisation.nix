@@ -13,9 +13,6 @@
     token = "jctl6pjvQA34A3N4xrbiKKLomXrLysB";
     role = "agent";
     package = pkgs.unstable.k3s;
-    extraFlags = toString [
-      "--disable=traefik"
-    ];
   };
 
   # Enable virt-manager
