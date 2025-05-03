@@ -11,6 +11,8 @@
     ./services.nix
     ./virtualisation.nix
     ./security.nix
+    ./options.nix
+    ./customizations.nix
   ];
 
   # Allow unfree packages

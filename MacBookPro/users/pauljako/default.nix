@@ -1,9 +1,9 @@
 {pkgs, ...}: {
   imports = [
     ./shell.nix
-    ./theming.nix
     ./development.nix
     ./gaming.nix
+    ./theming.nix
   ];
   /*
   The home.stateVersion option does not have a default and must be set

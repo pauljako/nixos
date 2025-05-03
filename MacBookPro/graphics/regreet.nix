@@ -1,7 +1,11 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  ...
+}: {
   # Display Manager
   programs.regreet = {
-    enable = true;
+    enable = config.parsedCustomization.windowManager.displayManager == "regreet";
     theme = {
       package = pkgs.mint-themes;
       name = "Mint-Y-Blue";

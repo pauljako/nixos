@@ -1,15 +1,20 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}: {
   # Gnome Keyring
-  services.gnome.gnome-keyring.enable = true;
+  services.gnome.gnome-keyring.enable = config.parsedCustomization.windowManager.enabled;
 
   # Enable Flatpak
-  services.flatpak.enable = true;
+  services.flatpak.enable = config.parsedCustomization.windowManager.enabled;
 
   # Enable ZSH
   programs.zsh.enable = true;
 
   # Enable Steam
-  programs.steam.enable = true;
+  programs.steam.enable = config.parsedCustomization.windowManager.enabled;
 
   # Enable Cron
   services.cron.enable = true;
@@ -73,6 +78,6 @@
   # Shiny new Mouse
   hardware.logitech.wireless = {
     enable = true;
-    enableGraphical = true;
+    enableGraphical = config.parsedCustomization.windowManager.enabled;
   };
 }
