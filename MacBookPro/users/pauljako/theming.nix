@@ -46,7 +46,7 @@ lib.mkMerge [
         enable = true;
         font.name = "JetBrainsMono Nerd Font";
         settings = {
-          shell = "${inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.zellij}/bin/zellij";
+          shell = "${inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.zellij}/bin/zellij -l welcome";
 
           background = "#161821";
           foreground = "#c6c8d1";

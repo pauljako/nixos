@@ -29,6 +29,8 @@
     home-manager-unstable-fixed,
     ...
   } @ inputs: {
+    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
+    formatter.aarch64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
     nixosConfigurations = {
       MacBookPro = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";

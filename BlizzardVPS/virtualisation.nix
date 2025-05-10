@@ -8,7 +8,7 @@
     token = "jctl6pjvQA34A3N4xrbiKKLomXrLysB";
     package = pkgs.unstable.k3s;
     role = "agent";
-    serverAddr="https://100.64.0.96:6443";
+    serverAddr = "https://100.64.0.96:6443";
     #extraFlags = toString [
     #    "--disable servicelb"
     #    "--disable traefik"
