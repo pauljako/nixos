@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   config,
   ...
 }: {
@@ -14,7 +13,7 @@
   programs.zsh.enable = true;
 
   # Enable Steam
-  programs.steam.enable = config.parsedCustomization.windowManager.enabled;
+  programs.steam.enable = config.customization.gaming;
 
   # Enable Cron
   services.cron.enable = true;

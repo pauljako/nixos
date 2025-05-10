@@ -12,6 +12,8 @@
   };
 
   home.shellAliases = {
-    rebuild = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && doas result/bin/switch-to-configuration switch && unlink result";
+    rebuild = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && ${pkgs.doas} result/bin/switch-to-configuration switch && unlink result";
+    rebuild-boot = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && ${pkgs.doas} result/bin/switch-to-configuration boot && unlink result";
+    rebuild-test = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && ${pkgs.doas} result/bin/switch-to-configuration test && unlink result";
   };
 }

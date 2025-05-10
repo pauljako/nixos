@@ -10,6 +10,12 @@
       description = "The WM or DE to use. Possible values: sway, swayfx, kde, qtile";
       type = lib.types.nullOr lib.types.str;
     };
+    gaming = lib.mkOption {
+      default = false;
+      example = true;
+      description = "Whether to install Steam and some other Games";
+      type = lib.types.bool;
+    };
   };
 
   options.parsedCustomization = {

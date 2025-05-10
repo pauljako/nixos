@@ -37,6 +37,7 @@
           home-manager.nixosModules.home-manager
           {
             imports = [./MacBookPro/users/home-manager.nix];
+            home-manager.extraSpecialArgs = {inherit inputs;};
           }
         ];
         specialArgs = {inherit inputs;};
