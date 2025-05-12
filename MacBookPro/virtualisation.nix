@@ -4,6 +4,7 @@
     kubeseal
     kubernetes-helm
     nfs-utils
+    k9s
   ];
 
   services.k3s = {
