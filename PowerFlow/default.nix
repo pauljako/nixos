@@ -25,6 +25,7 @@ in
       killall
       screen
       zlib
+      asahi-bless
 
       # Programming Languages and other stuff
       python312Full
