@@ -29,7 +29,7 @@
     openscad
     firefox
     unzip
-    autotiling
+    supersonic
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
   ];
 
