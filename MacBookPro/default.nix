@@ -53,11 +53,6 @@
         system = prev.system;
       };
     })
-    (final: prev: {
-      unstable-fixed = import inputs.nixpkgs-unstable-fixed {
-        system = prev.system;
-      };
-    })
   ];
 
   # This value determines the NixOS release from which the default

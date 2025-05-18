@@ -95,10 +95,12 @@
 
   services.mako = {
     enable = true;
-    defaultTimeout = 5000;
-    font = "JetBrainsMonoNerdFont";
-    borderRadius = 10;
-    borderColor = "#84A0C6";
-    backgroundColor = "#2E313F";
+    settings = {
+      defaultTimeout = 5000;
+      font = "JetBrainsMonoNerdFont";
+      borderRadius = 10;
+      borderColor = "#84A0C6";
+      backgroundColor = "#2E313F";
+    };
   };
 }

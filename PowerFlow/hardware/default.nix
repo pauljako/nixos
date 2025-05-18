@@ -11,12 +11,12 @@
   ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/69a7c141-c8fe-4651-a085-92049926ca46";
+    device = "/dev/disk/by-uuid/4a28715b-3292-4a28-83fe-b5208c8b9102";   
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/9D81-12A7";
+    device = "/dev/disk/by-uuid/C364-1716";
     fsType = "vfat";
     options = ["fmask=0022" "dmask=0022"];
   };
