@@ -48,5 +48,6 @@
 
   nixpkgs.overlays = [
     (import ./virglrenderer-overlay.nix)
+    (import ./widevine-overlay.nix)
   ];
 }

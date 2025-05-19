@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
+{pkgs, ...}: {
   home.pointerCursor = {
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
@@ -46,7 +42,7 @@
     enable = true;
     font.name = "JetBrainsMono Nerd Font";
     settings = {
-      shell = "${inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.zellij}/bin/zellij -l welcome";
+      shell = "${pkgs.unstable.zellij}/bin/zellij -l welcome";
 
       background = "#161821";
       foreground = "#c6c8d1";

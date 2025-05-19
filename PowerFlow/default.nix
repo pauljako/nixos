@@ -11,6 +11,7 @@
     ./services.nix
     ./security.nix
     ./virtualisation.nix
+    ./wireguard.nix
   ];
 
   environment.systemPackages = with pkgs; [

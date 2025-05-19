@@ -10,8 +10,6 @@
   */
   home.stateVersion = "25.05";
 
-  nixpkgs.config.allowUnfree = true;
-
   home.packages = with pkgs; [
     element-desktop
     j4-dmenu-desktop

@@ -11,7 +11,7 @@
   ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/4a28715b-3292-4a28-83fe-b5208c8b9102";   
+    device = "/dev/disk/by-uuid/4a28715b-3292-4a28-83fe-b5208c8b9102";
     fsType = "ext4";
   };
 
