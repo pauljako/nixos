@@ -4,6 +4,7 @@
     thefuck
     fzf
     zellij
+    eza
   ];
 
   programs.zsh = {

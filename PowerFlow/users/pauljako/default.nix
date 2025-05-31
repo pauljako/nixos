@@ -28,6 +28,7 @@
     firefox
     unzip
     supersonic
+    helix
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
   ];
 
