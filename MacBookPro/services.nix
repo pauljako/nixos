@@ -53,6 +53,8 @@
   # Enable usbmuxd
   services.usbmuxd.enable = true;
 
+  services.atftpd.enable = true;
+
   # Enable CUPS to print documents.
   services.printing = {
     enable = true;

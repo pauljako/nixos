@@ -31,7 +31,7 @@
     5900
   ];
   # Or disable the firewall altogether.
-  networking.firewall.enable = true;
+  networking.firewall.enable = false;
 
   # Steam Ports
   programs.steam.localNetworkGameTransfers.openFirewall = true;
