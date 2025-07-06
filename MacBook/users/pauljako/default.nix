@@ -13,8 +13,6 @@
   Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ];
   */
 
-  nixpkgs.config.allowUnfree = true;
-
   home.packages = with pkgs; [
     element-desktop
     j4-dmenu-desktop

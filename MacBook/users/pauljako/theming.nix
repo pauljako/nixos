@@ -101,11 +101,13 @@ lib.mkMerge [
 
       services.mako = {
         enable = true;
-        defaultTimeout = 5000;
-        font = "JetBrainsMonoNerdFont";
-        borderRadius = 10;
-        borderColor = "#84A0C6";
-        backgroundColor = "#2E313F";
+        settings = {
+          default-timeout = 5000;
+          font = "JetBrainsMonoNerdFont";
+          border-radius = 10;
+          border-color = "#84A0C6";
+          background-color = "#2E313F";
+        };
       };
     })
 ]
