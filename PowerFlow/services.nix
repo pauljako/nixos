@@ -37,4 +37,6 @@
     enable = true;
     enableGraphical = true;
   };
+
+  programs.adb.enable = true;
 }

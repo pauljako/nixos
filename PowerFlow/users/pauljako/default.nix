@@ -29,6 +29,7 @@
     unzip
     supersonic
     helix
+    pinentry-gnome3
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
   ];
 

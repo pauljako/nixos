@@ -3,7 +3,7 @@
   users.users.pauljako = {
     isNormalUser = true;
     description = "Paul Fey";
-    extraGroups = ["networkmanager" "wheel" "input" "libvirtd" "docker"];
+    extraGroups = ["networkmanager" "wheel" "input" "libvirtd" "docker" "adbusers"];
     shell = pkgs.zsh;
   };
 }
