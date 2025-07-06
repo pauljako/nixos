@@ -53,6 +53,19 @@
         ];
         specialArgs = {inherit inputs;};
       };
+      MacBook = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./MacBook
+          home-manager.nixosModules.home-manager
+          {
+            imports = [./MacBook/users/home-manager.nix];
+            home-manager.extraSpecialArgs = {inherit inputs;};
+            home-manager.useGlobalPkgs = true;
+          }
+        ];
+        specialArgs = {inherit inputs;};
+      };
       MangoPi = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         modules = [
