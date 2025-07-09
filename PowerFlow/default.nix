@@ -23,6 +23,7 @@
     screen
     zlib
     asahi-bless
+    waypipe
 
     # Programming Languages and other stuff
     python312Full

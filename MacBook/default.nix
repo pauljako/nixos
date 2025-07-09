@@ -26,6 +26,7 @@
     git
     htop
     killall
+    waypipe
 
     dbus.lib
     python3
