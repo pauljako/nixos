@@ -39,4 +39,20 @@
   };
 
   programs.adb.enable = true;
+
+  services.snapserver = {
+    enable = true;
+    streams = {
+      default = {
+        type = "pipe";
+        location = "/tmp/snapfifo";
+      };
+    };
+  };
+
+  services.syncthing = {
+    enable = true;
+    user = "pauljako";
+    dataDir = "/home/pauljako";
+  };
 }
