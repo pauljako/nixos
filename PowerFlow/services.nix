@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
   # Enable CUPS to print documents.
   services.printing = {
     enable = true;
@@ -44,10 +48,15 @@
     enable = true;
     streams = {
       default = {
-        type = "pipe";
-        location = "/tmp/snapfifo";
+        type = "tcp";
+        location = "127.0.0.1:1786";
+        query = {
+          mode = "server";
+        };
       };
     };
+    package = inputs.nixpkgs-2405.legacyPackages.${pkgs.system}.snapcast;
+    buffer = 175;
   };
 
   services.syncthing = {
