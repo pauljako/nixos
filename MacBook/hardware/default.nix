@@ -5,7 +5,6 @@
   config,
   lib,
   modulesPath,
-  pkgs,
   ...
 }: {
   imports = [
@@ -52,4 +51,6 @@
   systemd.sleep.extraConfig = ''
     HibernateDelaySec=0
   '';
+
+  services.logind.lidSwitch = "ignore";
 }

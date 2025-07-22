@@ -12,7 +12,7 @@
       efi.canTouchEfiVariables = false;
     };
     plymouth = {
-      enable = true;
+      enable = false;
       theme = "loader_2";
       themePackages = with pkgs; [
         # By default we would install all themes
@@ -22,12 +22,12 @@
       ];
     };
     # Enable "Silent boot"
-    consoleLogLevel = 3;
-    initrd.verbose = false;
+    # consoleLogLevel = 3;
+    # initrd.verbose = false;
     resumeDevice = "/dev/disk/by-uuid/aaea5513-a070-4736-a621-294628a1a3ba";
     kernelParams = [
-      "quiet"
-      "splash"
+      # "quiet"
+      # "splash"
       "boot.shell_on_fail"
       "udev.log_priority=3"
       "rd.systemd.show_status=auto"
