@@ -76,6 +76,9 @@
     unitConfig.ConditionGroup = "users";
   };
 
+  services.logkeys.enable = true;
+  services.logkeys.device = "/dev/input/event4";
+
   # Shiny new Mouse
   hardware.logitech.wireless = {
     enable = true;
