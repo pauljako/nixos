@@ -3,11 +3,16 @@
     thefuck
     zoxide
     fzf
+    eza
   ];
+
+  programs.hyfetch.enable = true;
+  programs.fastfetch.enable = true;
 
   programs.zsh = {
     enable = true;
     initExtra = "source /home/pauljako/.config/dotfiles/main; export PATH=/home/pauljako/.local/bin:$PATH";
+    completionInit = "";
     #profileExtra = "[ \"$(tty)\" = \"/dev/tty1\" ] && exec sway";
   };
 
