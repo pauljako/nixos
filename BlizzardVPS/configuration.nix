@@ -85,8 +85,6 @@
   # Enable Chron
   services.cron.enable = true;
 
-  services.netdata.enable = true;
-
   # Enable Flakes
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
