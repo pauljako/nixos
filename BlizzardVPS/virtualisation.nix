@@ -4,7 +4,7 @@
 
   # Kubernetes
   services.k3s = {
-    enable = true;
+    enable = false;
     token = "jctl6pjvQA34A3N4xrbiKKLomXrLysB";
     package = pkgs.unstable.k3s;
     role = "agent";
