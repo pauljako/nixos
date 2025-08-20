@@ -31,6 +31,7 @@
     helix
     pinentry-gnome3
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
+    (llama-cpp.override {vulkanSupport = true;})
   ];
 
   services.gnome-keyring.enable = true;

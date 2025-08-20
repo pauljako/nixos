@@ -56,6 +56,16 @@
         system = prev.system;
       };
     })
+    (final: prev: {
+      llama-cpp = prev.llama-cpp.overrideAttrs (oldAttrs: {
+        postPatch =
+          (oldAttrs.postPatch or "")
+          + ''
+            echo "Applying patch to ggml/src/ggml-vulkan/CMakeLists.txt"
+            sed -i '/DCMAKE_RUNTIME_OUTPUT_DIRECTORY/d' ggml/src/ggml-vulkan/CMakeLists.txt
+          '';
+      });
+    })
   ];
 
   # This value determines the NixOS release from which the default
