@@ -24,6 +24,7 @@
     zlib
     asahi-bless
     waypipe
+    jq
 
     # Programming Languages and other stuff
     python312Full
