@@ -30,6 +30,8 @@
     supersonic
     helix
     pinentry-gnome3
+    waybar
+    sway-contrib.grimshot
     (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
     (llama-cpp.override {vulkanSupport = true;})
   ];
