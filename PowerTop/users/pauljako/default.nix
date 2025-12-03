@@ -26,6 +26,7 @@
     supersonic
     helix
     pinentry-gnome3
+    cinny-desktop
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
     (pkgs.spotify-player.override { withAudioBackend = "pulseaudio"; })
   ];
