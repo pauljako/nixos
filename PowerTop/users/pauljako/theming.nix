@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   home.pointerCursor = {
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
@@ -6,37 +7,32 @@
     size = 24;
   };
 
-  gtk.enable = true;
+  gtk = {
+    enable = true;
 
-  gtk.theme = {
-    package = pkgs.mint-themes;
-    name = "Mint-Y-Dark-Blue";
-  };
+    theme = {
+      package = pkgs.mint-themes;
+      name = "Mint-Y-Dark-Teal";
+    };
 
-  gtk.iconTheme = {
-    package = pkgs.mint-y-icons;
-    name = "Mint-Y-Blue";
-  };
+    iconTheme = {
+      package = pkgs.mint-y-icons;
+      name = "Mint-Y-Teal";
+    };
 
-  gtk.gtk3.extraConfig = {
-    gtk-application-prefer-dark-theme = 1;
-  };
+    colorScheme = "dark";
 
-  gtk.gtk4.extraConfig = {
-    gtk-application-prefer-dark-theme = 1;
-  };
-
-  gtk.gtk2.extraConfig = "gtk-application-prefer-dark-theme=1";
-
-  gtk.font = {
-    name = "JetBrainsMonoNerdFont";
+    font = {
+      name = "JetBrainsMonoNerdFont";
+      package = pkgs.nerd-fonts.jetbrains-mono;
+    };
   };
 
   fonts.fontconfig.enable = true;
 
   qt.enable = true;
 
-  qt.style.name = "kvantum";
+  qt.platformTheme.name = "gtk3";
 
   programs.kitty = {
     enable = true;

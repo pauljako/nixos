@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, lib, ... }:
+{
   home.packages = with pkgs; [
     zoxide
     fzf
@@ -8,13 +9,12 @@
 
   programs.zsh = {
     enable = true;
-    initExtra = "source /home/pauljako/.config/dotfiles/main";
-    #profileExtra = "[ \"$(tty)\" = \"/dev/tty1\" ] && exec sway";
+    initContent = lib.mkOrder 1000 "source /home/pauljako/.config/dotfiles/main";
   };
 
   home.shellAliases = {
-    rebuild = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && doas result/bin/switch-to-configuration switch && unlink result";
-    rebuild-boot = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && doas result/bin/switch-to-configuration boot && unlink result";
-    rebuild-test = "nixos-rebuild build --impure --upgrade --flake ~/NixOS && doas result/bin/switch-to-configuration test && unlink result";
+    rebuild = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng switch --flake ~/NixOS";
+    rebuild-boot = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng boot --flake ~/NixOS";
+    rebuild-test = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng test --flake ~/NixOS";
   };
 }

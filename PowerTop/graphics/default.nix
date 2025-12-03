@@ -1,9 +1,9 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   imports = [
-    # Enable the login manager (regreet)
-    ./regreet.nix
-    # GTK Settings
-    ./gtk.nix
+    # Enable the login manager (regreet or tuigreet)
+    # ./regreet.nix
+    ./tuigreet.nix
     # The Sunshine Streaming Server
     ./streaming.nix
   ];
@@ -26,18 +26,9 @@
     package = pkgs.swayfx;
   };
 
-  services.xserver.windowManager.qtile = {
-    enable = true;
-    extraPackages = python3Packages:
-      with python3Packages; [
-        qtile-extras
-        qtile-bonsai
-      ];
-  };
-
   # Universal Wayland Session Manager
   programs.uwsm = {
-    enable = true;
+    enable = false;
     waylandCompositors = {
       sway = {
         prettyName = "SwayFX";

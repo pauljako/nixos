@@ -1,12 +1,11 @@
-{pkgs, ...}: {
+{ pkgs, inputs, ... }:
+{
   imports = [
     ./development.nix
     ./shell.nix
     ./theming.nix
   ];
-  /*
-  The home.stateVersion option does not have a default and must be set
-  */
+  # The home.stateVersion option does not have a default and must be set
   home.stateVersion = "25.11";
 
   home.packages = with pkgs; [
@@ -27,7 +26,8 @@
     supersonic
     helix
     pinentry-gnome3
-    (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
+    inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
+    (pkgs.spotify-player.override { withAudioBackend = "pulseaudio"; })
   ];
 
   services.gnome-keyring.enable = true;

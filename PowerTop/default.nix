@@ -2,7 +2,8 @@
   inputs,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./hardware
     ./graphics
@@ -21,12 +22,11 @@
     killall
     screen
     zlib
-    asahi-bless
     waypipe
     jq
 
     # Programming Languages and other stuff
-    python312Full
+    python314
     dbus.lib
     gnumake42
     gcc14
@@ -43,17 +43,22 @@
   nixpkgs.config.allowUnfree = true;
 
   # Enable Flake Support
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  nix.package = pkgs.lixPackageSets.stable.lix;
 
   nixpkgs.overlays = [
     (final: prev: {
       unstable = import inputs.nixpkgs-unstable {
-        system = prev.system;
+        system = prev.stdenv.hostPlatform.system;
       };
     })
     (final: prev: {
       stable = import inputs.nixpkgs {
-        system = prev.system;
+        system = prev.stdenv.hostPlatform.system;
       };
     })
   ];

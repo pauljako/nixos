@@ -1,26 +1,32 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   boot = {
-    initrd.availableKernelModules = ["xhci_pci" "usbhid" "usb_storage"];
-    initrd.kernelModules = [];
-    kernelModules = [];
-    extraModulePackages = [];
+    initrd.availableKernelModules = [
+      "nvme"
+      "xhci_pci"
+      "usb_storage"
+      "sd_mod"
+      "sdhci_pci"
+    ];
+    initrd.kernelModules = [ ];
+    initrd.systemd.enable = true;
+    kernelModules = [ "kvm-amd" ];
+    extraModulePackages = [ ];
 
     # Bootloader.
     loader = {
-      grub = {
+      systemd-boot = {
         enable = true;
-        device = "nodev";
-        theme = /grub-theme;
       };
-      efi.canTouchEfiVariables = false;
+      efi.canTouchEfiVariables = true;
     };
     plymouth = {
       enable = true;
-      theme = "loader_2";
+      theme = "connect";
       themePackages = with pkgs; [
         # By default we would install all themes
         (adi1090x-plymouth-themes.override {
-          selected_themes = ["loader_2"];
+          selected_themes = [ "connect" ];
         })
       ];
     };

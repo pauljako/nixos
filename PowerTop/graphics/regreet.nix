@@ -4,11 +4,11 @@
     enable = true;
     theme = {
       package = pkgs.mint-themes;
-      name = "Mint-Y-Blue";
+      name = "Mint-Y-Dark-Teal";
     };
     iconTheme = {
       package = pkgs.mint-y-icons;
-      name = "Mint-Y-Blue";
+      name = "Mint-Y-Teal";
     };
     cursorTheme = {
       package = pkgs.bibata-cursors;
