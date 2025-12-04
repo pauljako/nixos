@@ -2,7 +2,8 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   home.packages = with pkgs; [
     zoxide
     fzf
@@ -16,8 +17,8 @@
   };
 
   home.shellAliases = {
-    rebuild = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng switch --flake ~/NixOS";
-    rebuild-boot = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng boot --flake ~/NixOS";
-    rebuild-test = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng test --flake ~/NixOS";
+    rebuild = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng switch --log-format internal-json --flake ~/NixOS |& ${pkgs.nix-output-monitor}/bin/nom --json";
+    rebuild-boot = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng boot --log-format internal-json --flake ~/NixOS |& ${pkgs.nix-output-monitor}/bin/nom --json";
+    rebuild-test = "doas ${pkgs.nixos-rebuild-ng}/bin/nixos-rebuild-ng test --log-format internal-json --flake ~/NixOS |& ${pkgs.nix-output-monitor}/bin/nom --json";
   };
 }
