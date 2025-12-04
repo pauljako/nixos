@@ -1,8 +1,9 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   home.packages = with pkgs; [
     jetbrains.pycharm-community-bin
     jetbrains.idea-community-bin
-    jetbrains-jetbrains-toolbox
+    jetbrains-toolbox
     vscode
     zed-editor
     nil
