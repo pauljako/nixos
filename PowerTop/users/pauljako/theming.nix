@@ -3,7 +3,7 @@
   home.pointerCursor = {
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
-    gtk.enable = true;
+    enable = true;
     size = 24;
   };
 
