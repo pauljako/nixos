@@ -21,7 +21,8 @@
     distrobox
     prismlauncher
     openscad
-    firefox
+    jetbrains-toolbox
+    btop
     unzip
     supersonic
     helix
