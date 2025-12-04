@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   boot = {
     initrd.availableKernelModules = [
       "nvme"
@@ -8,10 +7,10 @@
       "sd_mod"
       "sdhci_pci"
     ];
-    initrd.kernelModules = [ ];
+    initrd.kernelModules = [];
     initrd.systemd.enable = true;
-    kernelModules = [ "kvm-amd" ];
-    extraModulePackages = [ ];
+    kernelModules = ["kvm-amd"];
+    extraModulePackages = [];
 
     # Bootloader.
     loader = {
@@ -26,7 +25,7 @@
       themePackages = with pkgs; [
         # By default we would install all themes
         (adi1090x-plymouth-themes.override {
-          selected_themes = [ "connect" ];
+          selected_themes = ["connect"];
         })
       ];
     };

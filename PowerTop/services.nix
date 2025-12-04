@@ -1,12 +1,8 @@
-{
-  pkgs,
-  ...
-}:
-{
+{pkgs, ...}: {
   # Enable CUPS to print documents.
   services.printing = {
     enable = true;
-    drivers = [ pkgs.brlaser ];
+    drivers = [pkgs.brlaser];
   };
 
   # Gnome Keyring
@@ -26,8 +22,8 @@
 
   systemd.user.services.udiskie = {
     enable = true;
-    after = [ "network.target" ];
-    wantedBy = [ "default.target" ];
+    after = ["network.target"];
+    wantedBy = ["default.target"];
     description = "Start udiskie";
     serviceConfig = {
       Type = "simple";

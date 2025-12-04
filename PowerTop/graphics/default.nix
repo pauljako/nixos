@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   imports = [
     # Enable the login manager (regreet or tuigreet)
     # ./regreet.nix
