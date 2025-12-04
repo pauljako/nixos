@@ -2,7 +2,8 @@
   inputs,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
     ./hardware
     ./graphics
@@ -40,6 +41,9 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  # Enable Comma
+  programs.nix-index-database.comma.enable = true;
 
   # Enable Flake Support
   nix.settings.experimental-features = [
