@@ -1,5 +1,8 @@
-{ pkgs, ... }:
 {
+  pkgs,
+  lib,
+  ...
+}: {
   boot = {
     initrd.availableKernelModules = [
       "nvme"
@@ -8,10 +11,10 @@
       "sd_mod"
       "sdhci_pci"
     ];
-    initrd.kernelModules = [ ];
+    initrd.kernelModules = [];
     initrd.systemd.enable = true;
-    kernelModules = [ "kvm-amd" ];
-    extraModulePackages = [ ];
+    kernelModules = ["kvm-amd"];
+    extraModulePackages = [];
 
     # Clean /tmp on boot
     tmp.cleanOnBoot = true;
@@ -19,17 +22,31 @@
     # Bootloader.
     loader = {
       systemd-boot = {
-        enable = true;
+        enable = lib.mkForce false;
+        configurationLimit = 5;
+        extraEntries = {
+          "limine.conf" = ''
+            title Limine
+            efi /EFI/limine/BOOTX64.efi
+          '';
+        };
       };
       efi.canTouchEfiVariables = true;
     };
+
+    # Secure Boot
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
+
     plymouth = {
       enable = true;
       theme = "connect";
       themePackages = with pkgs; [
         # By default we would install all themes
         (adi1090x-plymouth-themes.override {
-          selected_themes = [ "connect" ];
+          selected_themes = ["connect"];
         })
       ];
     };
