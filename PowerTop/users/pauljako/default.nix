@@ -1,8 +1,10 @@
 {
   pkgs,
   inputs,
+  config,
   ...
-}: {
+}:
+{
   imports = [
     ./development.nix
     ./shell.nix
@@ -32,8 +34,15 @@
     fluffychat
     signal-desktop
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
-    (pkgs.spotify-player.override {withAudioBackend = "pulseaudio";})
+    (pkgs.spotify-player.override { withAudioBackend = "pulseaudio"; })
   ];
 
   services.gnome-keyring.enable = true;
+
+  xdg.userDirs = {
+    enable = true;
+    extraConfig = {
+      XDG_SCREENSHOTS_DIR = "${config.home.homeDirectory}/Pictures/Screenshots";
+    };
+  };
 }
