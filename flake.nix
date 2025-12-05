@@ -39,93 +39,95 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    nixpkgs-unstable,
-    nixpkgs-2405,
-    home-manager,
-    home-manager-unstable,
-    apple-silicon-support,
-    zen-browser,
-    zen-browser-unstable,
-    nix-index-database,
-    lanzaboote,
-    rodeonix,
-    ...
-  } @ inputs: {
-    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
-    formatter.aarch64-linux = nixpkgs.legacyPackages.aarch64-linux.alejandra;
-    nixosConfigurations = {
-      MacBookPro = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./MacBookPro
-          home-manager.nixosModules.home-manager
-          {
-            imports = [./MacBookPro/users/home-manager.nix];
-            home-manager.extraSpecialArgs = {inherit inputs;};
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
-        specialArgs = {inherit inputs;};
-      };
-      MacBook = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./MacBook
-          home-manager.nixosModules.home-manager
-          {
-            imports = [./MacBook/users/home-manager.nix];
-            home-manager.extraSpecialArgs = {inherit inputs;};
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
-        specialArgs = {inherit inputs;};
-      };
-      PowerTop = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./PowerTop
-          home-manager.nixosModules.home-manager
-          nix-index-database.nixosModules.nix-index
-          lanzaboote.nixosModules.lanzaboote
-          {
-            imports = [./PowerTop/users/home-manager.nix];
-            home-manager.extraSpecialArgs = {inherit inputs;};
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
-        specialArgs = {inherit inputs;};
-      };
-      MangoPi = nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
-        modules = [
-          ./MangoPi/configuration.nix
-        ];
-        specialArgs = {inherit inputs;};
-      };
-      PowerFlow = nixpkgs-unstable.lib.nixosSystem {
-        system = "aarch64-linux";
-        modules = [
-          ./PowerFlow
-          apple-silicon-support.nixosModules.apple-silicon-support
-          home-manager-unstable.nixosModules.home-manager
-          {
-            imports = [./PowerFlow/users/home-manager.nix];
-            home-manager.extraSpecialArgs = {inherit inputs;};
-            home-manager.useGlobalPkgs = true;
-          }
-        ];
-        specialArgs = {inherit inputs;};
-      };
-      BlizzardVPS = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./BlizzardVPS/configuration.nix
-        ];
-        specialArgs = {inherit inputs;};
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nixpkgs-unstable,
+      nixpkgs-2405,
+      home-manager,
+      home-manager-unstable,
+      apple-silicon-support,
+      zen-browser,
+      zen-browser-unstable,
+      nix-index-database,
+      lanzaboote,
+      rodeonix,
+      ...
+    }@inputs:
+    {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
+      formatter.aarch64-linux = nixpkgs.legacyPackages.aarch64-linux.alejandra;
+      nixosConfigurations = {
+        MacBookPro = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./MacBookPro
+            home-manager.nixosModules.home-manager
+            {
+              imports = [ ./MacBookPro/users/home-manager.nix ];
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.useGlobalPkgs = true;
+            }
+          ];
+          specialArgs = { inherit inputs; };
+        };
+        MacBook = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./MacBook
+            home-manager.nixosModules.home-manager
+            {
+              imports = [ ./MacBook/users/home-manager.nix ];
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.useGlobalPkgs = true;
+            }
+          ];
+          specialArgs = { inherit inputs; };
+        };
+        PowerTop = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./PowerTop
+            home-manager.nixosModules.home-manager
+            nix-index-database.nixosModules.nix-index
+            lanzaboote.nixosModules.lanzaboote
+            {
+              imports = [ ./PowerTop/users/home-manager.nix ];
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.useGlobalPkgs = true;
+            }
+          ];
+          specialArgs = { inherit inputs; };
+        };
+        MangoPi = nixpkgs.lib.nixosSystem {
+          system = "aarch64-linux";
+          modules = [
+            ./MangoPi/configuration.nix
+          ];
+          specialArgs = { inherit inputs; };
+        };
+        PowerFlow = nixpkgs-unstable.lib.nixosSystem {
+          system = "aarch64-linux";
+          modules = [
+            ./PowerFlow
+            apple-silicon-support.nixosModules.apple-silicon-support
+            home-manager-unstable.nixosModules.home-manager
+            {
+              imports = [ ./PowerFlow/users/home-manager.nix ];
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.useGlobalPkgs = true;
+            }
+          ];
+          specialArgs = { inherit inputs; };
+        };
+        BlizzardVPS = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./BlizzardVPS/configuration.nix
+          ];
+          specialArgs = { inherit inputs; };
+        };
       };
     };
-  };
 }
