@@ -24,6 +24,8 @@
     waypipe
     jq
 
+    inputs.rodeonix.packages."${stdenv.hostPlatform.system}".default
+
     # Programming Languages and other stuff
     python314
     dbus.lib

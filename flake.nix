@@ -33,6 +33,10 @@
       url = "github:nix-community/lanzaboote/v0.4.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rodeonix = {
+      url = "git+https://git.pauljako.de/rodeo/rodeonix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -47,6 +51,7 @@
     zen-browser-unstable,
     nix-index-database,
     lanzaboote,
+    rodeonix,
     ...
   } @ inputs: {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;

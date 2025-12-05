@@ -1,9 +1,8 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   # Enable CUPS to print documents.
   services.printing = {
     enable = true;
-    drivers = [ pkgs.brlaser ];
+    drivers = [pkgs.brlaser];
   };
 
   # Gnome Keyring
@@ -23,8 +22,8 @@
 
   systemd.user.services.udiskie = {
     enable = true;
-    after = [ "network.target" ];
-    wantedBy = [ "default.target" ];
+    after = ["network.target"];
+    wantedBy = ["default.target"];
     description = "Start udiskie";
     serviceConfig = {
       Type = "simple";
@@ -37,12 +36,12 @@
   systemd.services = {
     unload-wifi-sleep = {
       description = "Unloads the mt7925e driver before going to sleep";
-      before = [ "sleep.target" ];
+      before = ["sleep.target"];
       serviceConfig = {
         Type = "simple";
         ExecStart = "${pkgs.kmod}/bin/rmmod mt7925e";
       };
-      wantedBy = [ "sleep.target" ];
+      wantedBy = ["sleep.target"];
     };
     load-wifi-sleep = {
       description = "Loads the mt7925e driver after going to sleep";
