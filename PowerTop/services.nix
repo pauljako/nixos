@@ -1,8 +1,9 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   # Enable CUPS to print documents.
   services.printing = {
     enable = true;
-    drivers = [pkgs.brlaser];
+    drivers = [ pkgs.brlaser ];
   };
 
   # Gnome Keyring
@@ -22,8 +23,8 @@
 
   systemd.user.services.udiskie = {
     enable = true;
-    after = ["network.target"];
-    wantedBy = ["default.target"];
+    after = [ "network.target" ];
+    wantedBy = [ "default.target" ];
     description = "Start udiskie";
     serviceConfig = {
       Type = "simple";
@@ -31,6 +32,42 @@
     };
     unitConfig.ConditionGroup = "users";
   };
+
+  # My laptop does not like suspend
+  systemd.services = {
+    unload-wifi-sleep = {
+      description = "Unloads the mt7925e driver before going to sleep";
+      before = [ "sleep.target" ];
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = "${pkgs.kmod}/bin/rmmod mt7925e";
+      };
+      wantedBy = [ "sleep.target" ];
+    };
+    load-wifi-sleep = {
+      description = "Loads the mt7925e driver after going to sleep";
+      after = [
+        "suspend.target"
+        "hibernate.target"
+      ];
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = "${pkgs.kmod}/bin/modprobe mt7925e";
+      };
+      wantedBy = [
+        "suspend.target"
+        "hibernate.target"
+      ];
+    };
+  };
+
+  services.logind.settings.Login = {
+    HandleLidSwitch = "hibernate";
+    HandlePowerKey = "ignore";
+    HandlePowerKeyLongPress = "poweroff";
+  };
+
+  services.power-profiles-daemon.enable = true;
 
   # Shiny new Mouse
   hardware.logitech.wireless = {

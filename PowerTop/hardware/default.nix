@@ -6,7 +6,8 @@
   lib,
   modulesPath,
   ...
-}: {
+}:
+{
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     ./network.nix
@@ -23,7 +24,7 @@
     devices = {
       "root" = {
         device = "/dev/disk/by-uuid/7fcab374-3fb5-45b8-8383-f3520c5edf04";
-        crypttabExtraOpts = ["fido2-device=auto"]; # cryptenroll
+        crypttabExtraOpts = [ "fido2-device=auto" ]; # cryptenroll
       };
     };
   };
@@ -37,7 +38,16 @@
     ];
   };
 
-  swapDevices = [];
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024; # 16GB in MB
+    }
+  ];
+
+  systemd.sleep.extraConfig = ''
+    AllowSuspend=no
+  '';
 
   hardware.bluetooth.enable = true;
 
