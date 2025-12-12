@@ -33,6 +33,7 @@
     pinentry-gnome3
     fluffychat
     signal-desktop
+    xfce.mousepad
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
     (pkgs.spotify-player.override { withAudioBackend = "pulseaudio"; })
   ];
