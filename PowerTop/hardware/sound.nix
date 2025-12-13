@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   # Sound
   services.pipewire = {
     enable = true;
@@ -13,6 +14,10 @@
         context.modules = [
           {
             name = libpipewire-module-zeroconf-discover
+            args = {}
+          }
+          {
+            name = libpipewire-module-raop-discover
             args = {}
           }
           {
