@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }:
+{
   imports = [
     # Enable the login manager (regreet or tuigreet)
     # ./regreet.nix
@@ -23,6 +24,9 @@
     enable = true;
     wrapperFeatures.gtk = true;
     package = pkgs.swayfx;
+    extraSessionCommands = ''
+      export QT_QPA_PLATFORMTHEME=gtk3
+    '';
   };
 
   # Universal Wayland Session Manager

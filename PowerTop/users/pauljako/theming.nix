@@ -1,4 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, config, ... }:
+{
   home.pointerCursor = {
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
@@ -30,8 +31,6 @@
   fonts.fontconfig.enable = true;
 
   qt.enable = true;
-
-  qt.platformTheme.name = "gtk3";
 
   programs.kitty = {
     enable = true;
