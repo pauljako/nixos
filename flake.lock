@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1765642479,
-        "narHash": "sha256-XUXdu805E71agOeUVpLjZlnCdWFj/OHkaGTlHxgF1bw=",
+        "lastModified": 1765750337,
+        "narHash": "sha256-P53U3YEiTtjoAy4CT5Sx8zfUuz+F16D2iML6ympVZ0s=",
         "ref": "refs/heads/main",
-        "rev": "fa2a44a84d77a3ee48f10d583237d08ae8b47ac1",
-        "revCount": 17,
+        "rev": "31175a491622475883b2ae0d0536f28d6326ce2c",
+        "revCount": 19,
         "type": "git",
         "url": "https://git.pauljako.de/rodeo/rodeonix"
       },
