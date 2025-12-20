@@ -15,6 +15,7 @@
     tofi
     waybar
     sway-contrib.grimshot
+    wdisplays
   ];
 
   fonts.fontDir.enable = true;
