@@ -29,7 +29,8 @@
     openscad
     btop
     unzip
-    supersonic
+    supersonic-wayland
+    feishin
     helix
     pinentry-gnome3
     fluffychat
