@@ -2,6 +2,7 @@
   pkgs,
   inputs,
   config,
+  osConfig,
   ...
 }:
 {
@@ -32,6 +33,7 @@
     helix
     pinentry-gnome3
     fluffychat
+    nheko
     signal-desktop
     xfce.mousepad
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default

@@ -41,7 +41,12 @@
   programs.zsh.enable = true;
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "olm-3.2.16"
+    ];
+  };
 
   # Enable Comma
   programs.nix-index-database.comma.enable = true;
