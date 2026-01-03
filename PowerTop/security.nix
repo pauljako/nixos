@@ -1,8 +1,6 @@
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   lockAllScript = pkgs.writeShellScriptBin "lock-all-screens" "${pkgs.sway}/bin/swaymsg -s /run/user/*/sway-ipc.*.sock exec '$lock'";
-in
-{
+in {
   # rtkit is optional but recommended
   security.rtkit.enable = true;
 
@@ -17,7 +15,7 @@ in
     enable = true;
     extraRules = [
       {
-        groups = [ "wheel" ];
+        groups = ["wheel"];
         persist = true;
         keepEnv = true;
       }
@@ -30,7 +28,10 @@ in
     settings.cue = true;
   };
 
-  services.pcscd.enable = true;
+  services.pcscd = {
+    enable = true;
+    plugins = with pkgs; [ccid];
+  };
   hardware.gpgSmartcards.enable = true;
 
   # Lock Screen when Yubikey removed

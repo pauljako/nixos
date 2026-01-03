@@ -37,6 +37,7 @@
     nheko
     signal-desktop
     xfce.mousepad
+    orca-slicer
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
     (pkgs.spotify-player.override { withAudioBackend = "pulseaudio"; })
   ];

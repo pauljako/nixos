@@ -23,6 +23,8 @@
   networking.firewall.allowedUDPPorts = [
     53317 #LocalSend
     8472
+    67 # DHCP
+    68 # DHCP
   ];
   # Or disable the firewall altogether.
   networking.firewall.enable = true;
