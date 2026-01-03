@@ -40,6 +40,9 @@
   # Enable ZSH
   programs.zsh.enable = true;
 
+  # Enable Steam
+  programs.steam.enable = true;
+
   # Allow unfree packages
   nixpkgs.config = {
     allowUnfree = true;

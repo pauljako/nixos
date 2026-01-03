@@ -20,6 +20,9 @@
   # User-Mounting
   services.udisks2.enable = true;
 
+  # udev rules
+  services.udev.packages = [ pkgs.via ];
+
   systemd.user.services.udiskie = {
     enable = true;
     after = ["network.target"];
@@ -81,7 +84,4 @@
     user = "pauljako";
     dataDir = "/home/pauljako";
   };
-
-  services.go2rtc.enable = false;
-  services.go2rtc.settings.streams.bambu = "rtsp://bblp:26121395@192.168.0.247:322/streaming/live/1";
 }

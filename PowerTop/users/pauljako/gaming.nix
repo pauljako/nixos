@@ -2,7 +2,10 @@
 {
   home.packages = with pkgs; [
     prismlauncher
-    steam
+    
+    # Enabled System-Wide
+    #steam
+    
     legcord
   ];
 
