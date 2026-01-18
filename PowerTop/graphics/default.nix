@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   imports = [
     # Enable the login manager (regreet or tuigreet)
     # ./regreet.nix
@@ -29,6 +28,8 @@
       export QT_QPA_PLATFORMTHEME=gtk3
     '';
   };
+
+  programs.wayland.miracle-wm.enable = true;
 
   # Universal Wayland Session Manager
   programs.uwsm = {

@@ -34,7 +34,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rodeonix = {
-      url = "git+https://git.pauljako.de/rodeo/rodeonix";
+      url = "git+https://git.pauljako.de/rodeo/rnx";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

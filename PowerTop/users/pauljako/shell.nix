@@ -8,6 +8,8 @@
     fzf
     zellij
     eza
+    hyfetch
+    fastfetch
   ];
 
   programs.zsh = {
