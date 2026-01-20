@@ -12,4 +12,10 @@
 
   # Docker
   virtualisation.docker.enable = true;
+
+  # Waydroid
+  virtualisation.waydroid = {
+    enable = true;
+    package = pkgs.waydroid-nftables;
+  };
 }
