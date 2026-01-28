@@ -54,6 +54,13 @@
           mode = "server";
         };
       };
+      airplay = {
+        type = "airplay";
+        location = "${pkgs.shairport-sync}/bin/shairport-sync";
+        query = {
+          devicename = "AudioHub";
+        };
+      };
     };
     package = inputs.nixpkgs-2405.legacyPackages.${pkgs.system}.snapcast;
     buffer = 175;
