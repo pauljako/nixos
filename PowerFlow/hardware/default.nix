@@ -29,11 +29,6 @@
   swapDevices = [];
 
   hardware.asahi = {
-    withRust = true;
-    # addEdgeKernelConfig = true;
-    useExperimentalGPUDriver = true;
-    experimentalGPUInstallMode = "overlay";
-    #setupAsahiSound = true;
   };
 
   # Enable Bluetooth

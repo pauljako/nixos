@@ -42,27 +42,13 @@
     enableGraphical = true;
   };
 
-  programs.adb.enable = true;
-
   services.snapserver = {
     enable = true;
-    streams = {
-      default = {
-        type = "tcp";
-        location = "127.0.0.1:1786";
-        query = {
-          mode = "server";
-        };
-      };
-      airplay = {
-        type = "airplay";
-        location = "${pkgs.shairport-sync}/bin/shairport-sync";
-        query = {
-          devicename = "AudioHub";
-        };
-      };
-    };
-    package = inputs.nixpkgs-2405.legacyPackages.${pkgs.system}.snapcast;
+    settings.stream.source = [
+      "tcp://127.0.0.1:1786?name=default&mode=server"
+      "airplay://${pkgs.shairport-sync}/bin/shairport-sync?name=airplay&devicename=AudioHub"
+    ];
+    # package = inputs.nixpkgs-2405.legacyPackages.${pkgs.system}.snapcast;
     buffer = 175;
   };
 

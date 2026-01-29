@@ -25,9 +25,10 @@
     asahi-bless
     waypipe
     jq
+    android-tools
 
     # Programming Languages and other stuff
-    python312Full
+    python314
     dbus.lib
     gnumake42
     gcc14
