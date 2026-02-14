@@ -42,6 +42,7 @@
   ];
 
   services.gnome-keyring.enable = true;
+  services.kdeconnect.enable = true;
 
   xdg.userDirs = {
     enable = true;
