@@ -39,6 +39,7 @@
     xfce.mousepad
     orca-slicer
     inputs.zen-browser.packages."${stdenv.hostPlatform.system}".default
+    vlc
   ];
 
   services.gnome-keyring.enable = true;
